@@ -1,0 +1,2393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ResumeAI — Create Smarter. Get Hired Faster.</title>
+<meta name="description" content="ResumeAI helps you build ATS-optimized resumes with AI in minutes. Smarter resumes, faster hires.">
+
+<!-- Fonts: Sora (display) + Inter (body) + JetBrains Mono (data/score readouts) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+/* ============================================================
+   RESUMEAI — PREMIUM AI SAAS LANDING PAGE
+   Single-file production build. Table of contents:
+   1. Reset & Tokens
+   2. Base / Utility
+   3. Scroll Reveal / Motion
+   4. Navigation
+   5. Hero
+   6. Trusted Companies Marquee
+   7. AI Features
+   8. Dashboard Preview
+   9. How It Works
+   10. Resume Templates
+   11. Pricing
+   12. Testimonials
+   13. FAQ
+   14. Final CTA
+   15. Footer
+   16. Responsive
+   ============================================================ */
+
+/* ---------- 1. RESET & TOKENS ---------- */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root{
+  /* Brand palette — Emerald / Cyan / Electric Blue
+     A cool, adjacent-hue spectrum (green → cyan → blue) for a futuristic,
+     distinctive AI identity — deliberately different from the previous
+     indigo/violet system. Backgrounds carry a whisper of the primary hue
+     so the whole page reads as one family rather than color-on-black. */
+  --primary: #10B981;      /* Emerald — primary actions, brand mark */
+  --secondary: #06B6D4;    /* Cyan — secondary actions, data & charts */
+  --accent: #3B82F6;       /* Electric Blue — emphasis, badges, glows */
+  --bg: #0A1412;
+  --bg-deep: #060C0A;
+  --card: #142420;
+  --card-hi: #1C332C;
+  --text: #FFFFFF;
+  --subtext: #C9D6D1;
+  --muted: #7C948E;
+  --border: rgba(16,185,129,0.10);
+  --border-hi: rgba(16,185,129,0.20);
+
+  --grad-primary: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  --grad-accent: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+  --grad-full: linear-gradient(120deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+  --grad-text: linear-gradient(120deg, #ffffff 0%, #C9D6D1 100%);
+
+  --font-display: 'Sora', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.25);
+  --shadow-md: 0 8px 30px rgba(0,0,0,0.35);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,0.45);
+  --shadow-glow: 0 0 0 1px rgba(16,185,129,0.25), 0 20px 60px rgba(16,185,129,0.25);
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --container: 1240px;
+}
+
+html{
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior: auto; }
+  *, *::before, *::after{
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body{
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+/* subtle grain / noise overlay for premium feel */
+body::before{
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection{ background: var(--primary); color: #fff; }
+
+:focus-visible{
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar{ width: 10px; }
+::-webkit-scrollbar-track{ background: var(--bg-deep); }
+::-webkit-scrollbar-thumb{ background: linear-gradient(var(--primary), var(--secondary)); border-radius: 10px; }
+
+img{ max-width: 100%; display: block; }
+a{ text-decoration: none; color: inherit; }
+button{ font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+ul{ list-style: none; }
+
+h1,h2,h3,h4{ font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+
+/* ---------- 2. BASE / UTILITY ---------- */
+.container{
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.eyebrow{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: rgba(6,182,212,0.08);
+  border: 1px solid rgba(6,182,212,0.25);
+  padding: 7px 14px;
+  border-radius: 100px;
+  margin-bottom: 20px;
+}
+.eyebrow i{ font-size: 11px; }
+
+.section-head{
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 64px;
+}
+.section-head h2{
+  font-size: clamp(2rem, 4vw, 2.85rem);
+  margin-bottom: 18px;
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.section-head p{
+  color: var(--subtext);
+  font-size: 1.08rem;
+}
+
+section{ position: relative; padding: 140px 0; }
+
+.text-grad{
+  background: var(--grad-full);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Buttons */
+.btn{
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 14px 28px;
+  border-radius: 100px;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), background 0.35s var(--ease);
+  white-space: nowrap;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn i{ font-size: 13px; transition: transform 0.3s var(--ease); }
+.btn:hover i.fa-arrow-right{ transform: translateX(4px); }
+
+.btn-primary{
+  background: var(--grad-primary);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(16,185,129,0.35);
+}
+.btn-primary::before{
+  content:"";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
+  transform: translateX(-120%);
+  transition: transform 0.7s var(--ease);
+  z-index: -1;
+}
+.btn-primary:hover::before{ transform: translateX(120%); }
+.btn-primary:hover{ transform: translateY(-3px); box-shadow: 0 14px 34px rgba(16,185,129,0.5); }
+
+.btn-ghost{
+  background: rgba(255,255,255,0.04);
+  color: var(--text);
+  border: 1px solid var(--border-hi);
+  backdrop-filter: blur(10px);
+}
+.btn-ghost:hover{
+  background: rgba(255,255,255,0.09);
+  transform: translateY(-3px);
+  border-color: rgba(255,255,255,0.25);
+}
+
+.btn-sm{ padding: 10px 20px; font-size: 13.5px; }
+.btn-block{ width: 100%; }
+
+/* Magnetic button wrapper target */
+.magnetic{ will-change: transform; }
+
+/* Glass panel base */
+.glass{
+  background: rgba(30,41,59,0.55);
+  border: 1px solid var(--border-hi);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* ---------- 3. SCROLL REVEAL / MOTION ---------- */
+[data-reveal]{
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+}
+[data-reveal].in-view{ opacity: 1; transform: translateY(0); }
+
+[data-reveal="scale"]{ transform: translateY(20px) scale(0.94); }
+[data-reveal="scale"].in-view{ transform: translateY(0) scale(1); }
+
+[data-reveal="left"]{ transform: translateX(-48px); }
+[data-reveal="left"].in-view{ transform: translateX(0); }
+
+[data-reveal="right"]{ transform: translateX(48px); }
+[data-reveal="right"].in-view{ transform: translateX(0); }
+
+[data-reveal-delay="1"]{ transition-delay: 0.1s; }
+[data-reveal-delay="2"]{ transition-delay: 0.2s; }
+[data-reveal-delay="3"]{ transition-delay: 0.3s; }
+[data-reveal-delay="4"]{ transition-delay: 0.4s; }
+[data-reveal-delay="5"]{ transition-delay: 0.5s; }
+
+@keyframes float{
+  0%, 100%{ transform: translateY(0px); }
+  50%{ transform: translateY(-16px); }
+}
+@keyframes floatSlow{
+  0%, 100%{ transform: translateY(0px) rotate(0deg); }
+  50%{ transform: translateY(-22px) rotate(2deg); }
+}
+@keyframes spin{ to{ transform: rotate(360deg); } }
+@keyframes pulseGlow{
+  0%, 100%{ opacity: 0.55; }
+  50%{ opacity: 1; }
+}
+@keyframes shimmer{
+  0%{ background-position: -200% 0; }
+  100%{ background-position: 200% 0; }
+}
+@keyframes blobMove{
+  0%, 100%{ transform: translate(0,0) scale(1); }
+  33%{ transform: translate(4%, -6%) scale(1.08); }
+  66%{ transform: translate(-5%, 4%) scale(0.95); }
+}
+@keyframes marquee{
+  0%{ transform: translateX(0); }
+  100%{ transform: translateX(-50%); }
+}
+@keyframes ripple{
+  to{ transform: scale(3.5); opacity: 0; }
+}
+@keyframes typingBlink{
+  0%, 100%{ opacity: 1; } 50%{ opacity: 0; }
+}
+@keyframes entranceDrop{
+  from{ opacity: 0; transform: translateY(-10px); }
+  to{ opacity: 1; transform: translateY(0); }
+}
+/* ---------- PAGE LOADER ---------- */
+#loader{
+  position: fixed; inset: 0; z-index: 10000;
+  background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity 0.7s var(--ease-soft), visibility 0.7s var(--ease-soft);
+}
+#loader.hidden{ opacity: 0; visibility: hidden; pointer-events: none; }
+.loader-mark{
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+}
+.loader-ring{
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255,255,255,0.12);
+  border-top-color: var(--accent);
+  animation: spin 0.8s linear infinite;
+}
+
+/* ---------- 4. NAVIGATION ---------- */
+header{
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 22px 0;
+  transition: padding 0.4s var(--ease-soft), background 0.4s var(--ease-soft), border-color 0.4s var(--ease-soft), box-shadow .4s var(--ease-soft);
+}
+header.scrolled{
+  padding: 13px 0;
+  background: rgba(15,23,42,0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+nav{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.logo{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.28rem;
+  color: var(--text);
+}
+.logo-mark{
+  width: 34px; height: 34px;
+  border-radius: 10px;
+  background: var(--grad-primary);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 18px rgba(16,185,129,0.45);
+  position: relative;
+  overflow: hidden;
+}
+.logo-mark i{ font-size: 15px; color: #fff; }
+.logo-mark::after{
+  content:"";
+  position: absolute; inset: 0;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.5), transparent);
+  transform: translateX(-120%);
+  animation: shimmerSweep 4s ease-in-out infinite;
+}
+@keyframes shimmerSweep{
+  0%, 40%{ transform: translateX(-120%); }
+  60%, 100%{ transform: translateX(120%); }
+}
+
+.nav-links{
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+}
+.nav-links a{
+  position: relative;
+  padding: 9px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--subtext);
+  border-radius: 100px;
+  transition: color 0.3s var(--ease-soft), background 0.3s var(--ease-soft);
+}
+.nav-links a:hover{ color: var(--text); background: rgba(255,255,255,0.06); }
+
+.nav-actions{ display: flex; align-items: center; gap: 10px; }
+.nav-login{
+  font-size: 14px; font-weight: 600; color: var(--subtext);
+  padding: 10px 18px;
+  transition: color 0.3s;
+}
+.nav-login:hover{ color: var(--text); }
+
+.nav-toggle{
+  display: none;
+  width: 40px; height: 40px;
+  align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+/* ---------- 5. HERO ---------- */
+.hero{
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 180px 0 100px;
+  overflow: hidden;
+}
+.hero-bg{
+  position: absolute; inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 900px 500px at 12% -5%, rgba(16,185,129,0.35), transparent 60%),
+    radial-gradient(ellipse 800px 600px at 92% 10%, rgba(59,130,246,0.28), transparent 55%),
+    radial-gradient(ellipse 700px 500px at 50% 100%, rgba(6,182,212,0.16), transparent 60%),
+    var(--bg);
+}
+.hero-bg .blob{
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.55;
+  animation: blobMove 16s ease-in-out infinite;
+}
+.blob-1{ width: 420px; height: 420px; background: var(--primary); top: -8%; left: -6%; }
+.blob-2{ width: 380px; height: 380px; background: var(--secondary); top: 8%; right: -8%; animation-delay: -4s; }
+.blob-3{ width: 320px; height: 320px; background: var(--accent); bottom: -12%; left: 32%; opacity: 0.35; animation-delay: -9s; }
+
+.hero-bg .grid-overlay{
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black, transparent);
+}
+
+.particles{ position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.particle{
+  position: absolute;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.5;
+  box-shadow: 0 0 8px 2px rgba(6,182,212,0.5);
+  animation: floatSlow 8s ease-in-out infinite;
+}
+
+.hero-grid{
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 0.95fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.hero-copy h1{
+  font-size: clamp(2.6rem, 4.8vw, 4.1rem);
+  margin-bottom: 24px;
+}
+.hero-copy p.lead{
+  font-size: 1.18rem;
+  color: var(--subtext);
+  max-width: 520px;
+  margin-bottom: 38px;
+}
+.hero-cta{
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 46px;
+  flex-wrap: wrap;
+}
+.hero-proof{
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.avatar-stack{ display: flex; }
+.avatar-stack img{
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 2.5px solid var(--bg);
+  margin-left: -12px;
+  object-fit: cover;
+}
+.avatar-stack img:first-child{ margin-left: 0; }
+.hero-proof .proof-text{ font-size: 13.5px; color: var(--muted); }
+.hero-proof .proof-text strong{ color: var(--text); font-weight: 700; }
+.hero-proof .stars{ color: #FBBF24; font-size: 12px; margin-bottom: 2px; }
+
+/* Hero visual: floating cards + resume + ATS score ring (signature element) */
+.hero-visual{
+  position: relative;
+  height: 560px;
+  z-index: 2;
+}
+.hv-stage{
+  position: relative;
+  width: 100%; height: 100%;
+  perspective: 1200px;
+}
+
+.resume-card{
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 300px;
+  transform: translate(-50%,-50%) rotate(-2deg);
+  border-radius: var(--radius-lg);
+  padding: 26px 24px;
+  box-shadow: var(--shadow-lg);
+  animation: float 7s ease-in-out infinite;
+  z-index: 3;
+}
+.resume-card .rc-top{ display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.resume-card .rc-avatar{
+  width: 42px; height: 42px; border-radius: 50%;
+  background: var(--grad-primary);
+  object-fit: cover;
+}
+.resume-card .rc-name{ font-family: var(--font-display); font-weight: 700; font-size: 14.5px; }
+.resume-card .rc-role{ font-size: 11.5px; color: var(--muted); }
+.resume-line{
+  height: 8px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.14), rgba(255,255,255,0.05));
+  margin-bottom: 9px;
+  position: relative;
+  overflow: hidden;
+}
+.resume-line::after{
+  content:"";
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2.6s linear infinite;
+}
+.resume-line.w-80{ width: 80%; }
+.resume-line.w-60{ width: 60%; }
+.resume-line.w-95{ width: 95%; }
+.resume-line.w-40{ width: 40%; }
+.rc-tags{ display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+.rc-tag{
+  font-size: 10.5px; font-family: var(--font-mono);
+  padding: 4px 10px; border-radius: 100px;
+  background: rgba(6,182,212,0.12); color: var(--accent);
+  border: 1px solid rgba(6,182,212,0.25);
+}
+
+.ats-card{
+  position: absolute;
+  top: 6%; right: -4%;
+  width: 190px;
+  border-radius: var(--radius-md);
+  padding: 20px;
+  z-index: 4;
+  box-shadow: var(--shadow-md);
+  animation: floatSlow 8s ease-in-out infinite;
+  animation-delay: -2s;
+}
+.ats-card .ats-label{
+  font-family: var(--font-mono);
+  font-size: 10.5px; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--muted);
+  margin-bottom: 12px;
+}
+.ats-ring-wrap{ display: flex; align-items: center; justify-content: center; position: relative; }
+.ats-ring-wrap svg{ transform: rotate(-90deg); }
+.ats-ring-bg{ fill: none; stroke: rgba(255,255,255,0.08); stroke-width: 8; }
+.ats-ring-fg{
+  fill: none; stroke: url(#atsGradient); stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 251;
+  stroke-dashoffset: 251;
+  transition: stroke-dashoffset 1.8s var(--ease);
+}
+.ats-score-num{
+  position: absolute;
+  font-family: var(--font-mono);
+  font-weight: 700; font-size: 1.5rem;
+  color: var(--text);
+}
+.ats-score-sub{ text-align: center; font-size: 11px; color: var(--muted); margin-top: 8px; }
+.ats-score-good{ color: #34D399; font-weight: 600; }
+
+.ai-widget{
+  position: absolute;
+  bottom: 4%; left: -6%;
+  width: 230px;
+  border-radius: var(--radius-md);
+  padding: 16px;
+  z-index: 4;
+  box-shadow: var(--shadow-md);
+  animation: float 6.5s ease-in-out infinite;
+  animation-delay: -1s;
+}
+.ai-widget-top{ display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.ai-widget-dot{
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #34D399;
+  box-shadow: 0 0 8px 2px rgba(52,211,153,0.6);
+  animation: pulseGlow 1.6s ease-in-out infinite;
+}
+.ai-widget-title{ font-size: 12px; font-weight: 600; color: var(--subtext); }
+.ai-widget-msg{
+  font-size: 12.5px; color: var(--text);
+  min-height: 34px;
+}
+.typing-cursor{
+  display: inline-block; width: 2px; height: 13px;
+  background: var(--accent);
+  margin-left: 2px;
+  animation: typingBlink 0.9s step-end infinite;
+  vertical-align: middle;
+}
+
+.hero-glow-orb{
+  position: absolute;
+  width: 260px; height: 260px;
+  background: radial-gradient(circle, rgba(16,185,129,0.4), transparent 70%);
+  border-radius: 50%;
+  top: 30%; left: 20%;
+  z-index: 1;
+  filter: blur(20px);
+}
+
+.scroll-cue{
+  position: absolute;
+  bottom: 34px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.scroll-cue .mouse{
+  width: 24px; height: 38px;
+  border: 1.5px solid var(--border-hi);
+  border-radius: 14px;
+  position: relative;
+}
+.scroll-cue .mouse::before{
+  content:"";
+  position: absolute;
+  top: 7px; left: 50%; transform: translateX(-50%);
+  width: 3px; height: 7px;
+  border-radius: 3px;
+  background: var(--accent);
+  animation: scrollDot 1.6s ease-in-out infinite;
+}
+@keyframes scrollDot{
+  0%{ opacity: 1; top: 7px; } 70%{ opacity: 0; top: 18px; } 100%{ opacity: 0; top: 7px; }
+}
+
+/* ---------- 6. TRUSTED COMPANIES ---------- */
+.trusted{ padding: 70px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.trusted-label{
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 36px;
+}
+.marquee{
+  position: relative;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+}
+.marquee-track{
+  display: flex;
+  width: max-content;
+  gap: 80px;
+  animation: marquee 28s linear infinite;
+}
+.marquee:hover .marquee-track{ animation-play-state: paused; }
+.marquee-item{
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--muted);
+  opacity: 0.65;
+  transition: opacity 0.3s, color 0.3s;
+  white-space: nowrap;
+}
+.marquee-item:hover{ opacity: 1; color: var(--subtext); }
+.marquee-item i{ font-size: 1.3rem; }
+
+/* ---------- 7. AI FEATURES ---------- */
+.features-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.feature-card{
+  position: relative;
+  padding: 34px 28px;
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: transform 0.5s var(--ease), border-color 0.5s var(--ease), background 0.5s var(--ease);
+}
+.feature-card::before{
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--grad-accent);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease);
+}
+.feature-card::after{
+  content: "";
+  position: absolute;
+  width: 220px; height: 220px;
+  background: radial-gradient(circle, rgba(16,185,129,0.28), transparent 70%);
+  top: -60px; right: -60px;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease);
+}
+.feature-card:hover{
+  transform: translateY(-8px);
+  background: var(--card-hi);
+}
+.feature-card:hover::before{ opacity: 1; }
+.feature-card:hover::after{ opacity: 1; }
+.feature-icon{
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  background: var(--grad-primary);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  margin-bottom: 22px;
+  box-shadow: 0 10px 24px rgba(16,185,129,0.35);
+  transition: transform 0.5s var(--ease);
+}
+.feature-card:hover .feature-icon{ transform: scale(1.08) rotate(-4deg); }
+.feature-card h3{ font-size: 1.18rem; margin-bottom: 10px; position: relative; z-index: 1; }
+.feature-card p{ color: var(--subtext); font-size: 14.5px; position: relative; z-index: 1; margin-bottom: 18px; }
+.feature-link{
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13.5px; font-weight: 600; color: var(--accent);
+  position: relative; z-index: 1;
+}
+.feature-link i{ font-size: 11px; transition: transform 0.3s var(--ease); }
+.feature-card:hover .feature-link i{ transform: translateX(4px); }
+
+/* ---------- 8. DASHBOARD PREVIEW ---------- */
+.dashboard-section{
+  position: relative;
+}
+.dashboard-frame{
+  position: relative;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(180deg, var(--card) 0%, #0F1E19 100%);
+  border: 1px solid var(--border-hi);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.dashboard-topbar{
+  display: flex; align-items: center; gap: 8px;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255,255,255,0.02);
+}
+.dashboard-dot{ width: 11px; height: 11px; border-radius: 50%; }
+.dashboard-dot.red{ background: #F87171; }
+.dashboard-dot.yellow{ background: #FBBF24; }
+.dashboard-dot.green{ background: #34D399; }
+.dashboard-topbar .db-url{
+  margin-left: 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  background: rgba(255,255,255,0.04);
+  padding: 5px 14px;
+  border-radius: 8px;
+}
+
+.dashboard-body{
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: 520px;
+}
+.db-sidebar{
+  border-right: 1px solid var(--border);
+  padding: 24px 16px;
+  background: rgba(0,0,0,0.12);
+}
+.db-nav-item{
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 13.5px; font-weight: 500;
+  color: var(--muted);
+  margin-bottom: 4px;
+  transition: background 0.3s, color 0.3s;
+}
+.db-nav-item i{ width: 16px; font-size: 14px; }
+.db-nav-item.active{
+  background: rgba(16,185,129,0.15);
+  color: var(--text);
+  border: 1px solid rgba(16,185,129,0.3);
+}
+.db-nav-item:hover:not(.active){ background: rgba(255,255,255,0.04); color: var(--subtext); }
+
+.db-main{ padding: 28px 30px; }
+.db-header-row{
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 26px;
+}
+.db-header-row h4{ font-family: var(--font-display); font-size: 1.2rem; }
+.db-header-row p{ font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+.db-stats-row{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.db-stat-card{
+  padding: 18px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+}
+.db-stat-top{ display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.db-stat-icon{
+  width: 30px; height: 30px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+}
+.db-stat-icon.i1{ background: rgba(16,185,129,0.18); color: #34D399; }
+.db-stat-icon.i2{ background: rgba(6,182,212,0.18); color: #22D3EE; }
+.db-stat-icon.i3{ background: rgba(52,211,153,0.18); color: #34D399; }
+.db-stat-change{ font-size: 11px; font-weight: 700; color: #34D399; font-family: var(--font-mono); }
+.db-stat-num{ font-family: var(--font-mono); font-weight: 700; font-size: 1.55rem; margin-bottom: 2px; }
+.db-stat-label{ font-size: 12px; color: var(--muted); }
+
+.db-panels{
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 16px;
+}
+.db-panel{
+  border-radius: 14px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  padding: 20px;
+}
+.db-panel h5{ font-size: 13.5px; font-weight: 600; margin-bottom: 18px; color: var(--subtext); }
+.chart-bars{
+  display: flex; align-items: flex-end; gap: 10px; height: 140px;
+}
+.chart-bar{
+  flex: 1;
+  background: linear-gradient(180deg, var(--accent), var(--primary));
+  border-radius: 6px 6px 2px 2px;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 1.1s var(--ease);
+  position: relative;
+}
+.chart-bar span{
+  position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
+  font-size: 10px; color: var(--muted); font-family: var(--font-mono);
+}
+.mini-rings-row{ display: flex; justify-content: space-between; gap: 12px; padding-top: 6px; }
+.mini-ring{ display: flex; flex-direction: column; align-items: center; position: relative; flex: 1; }
+.mini-ring svg{ transform: rotate(-90deg); }
+.mini-ring-bg{ fill: none; stroke: rgba(255,255,255,0.08); stroke-width: 6; }
+.mini-ring-fg{
+  fill: none; stroke-width: 6; stroke-linecap: round;
+  stroke-dasharray: 188.5; stroke-dashoffset: 188.5;
+  transition: stroke-dashoffset 1.4s var(--ease);
+}
+.mini-ring-num{
+  position: absolute; top: 24px; left: 50%; transform: translateX(-50%);
+  font-family: var(--font-mono); font-weight: 700; font-size: 13px; color: var(--text);
+}
+.mini-ring-label{ margin-top: 10px; font-size: 11.5px; color: var(--muted); text-align: center; }
+
+.db-badges{
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+.db-badge{
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 5px 12px;
+  border-radius: 100px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+/* ---------- 9. HOW IT WORKS ---------- */
+.steps-wrap{
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+.steps-line{
+  position: absolute;
+  top: 44px; left: 16%; right: 16%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--accent), var(--secondary));
+  z-index: 0;
+}
+.steps-line::after{
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.9), transparent);
+  width: 30%;
+  animation: lineFlow 3.5s linear infinite;
+}
+@keyframes lineFlow{
+  0%{ transform: translateX(-100%); } 100%{ transform: translateX(430%); }
+}
+.step-card{
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+.step-num{
+  width: 88px; height: 88px;
+  border-radius: 50%;
+  margin: 0 auto 26px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--card);
+  border: 1px solid var(--border-hi);
+  font-family: var(--font-mono);
+  font-weight: 700; font-size: 1.6rem;
+  position: relative;
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+.step-card:hover .step-num{
+  transform: scale(1.08);
+  box-shadow: var(--shadow-glow);
+}
+.step-num::before{
+  content: "";
+  position: absolute; inset: -6px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(16,185,129,0.35);
+  animation: spin 14s linear infinite;
+}
+.step-num span{ background: var(--grad-full); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.step-card h3{ font-size: 1.25rem; margin-bottom: 10px; }
+.step-card p{ color: var(--subtext); font-size: 14.5px; max-width: 280px; margin: 0 auto; }
+.step-icon{ font-size: 1.6rem; margin-bottom: 14px; color: var(--accent); }
+
+/* ---------- 10. RESUME TEMPLATES ---------- */
+.templates-grid{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+.template-card{
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 3/4.1;
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+.template-card img{
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.7s var(--ease);
+}
+.template-card:hover img{ transform: scale(1.09); }
+.template-overlay{
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(10,15,31,0.92) 100%);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+.template-card:hover .template-overlay{ opacity: 1; }
+.template-overlay h4{ font-size: 1rem; margin-bottom: 4px; }
+.template-overlay p{ font-size: 12px; color: var(--subtext); margin-bottom: 14px; }
+.template-badge{
+  position: absolute; top: 14px; left: 14px;
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 600;
+  padding: 5px 11px; border-radius: 100px;
+  background: rgba(15,23,42,0.75);
+  border: 1px solid var(--border-hi);
+  backdrop-filter: blur(6px);
+  z-index: 2;
+}
+.template-preview-btn{
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: rgba(255,255,255,0.95);
+  color: var(--bg);
+  font-size: 12.5px; font-weight: 700;
+  padding: 10px 16px; border-radius: 100px;
+  transform: translateY(10px);
+  opacity: 0;
+  transition: transform 0.4s var(--ease) 0.05s, opacity 0.4s var(--ease) 0.05s;
+}
+.template-card:hover .template-preview-btn{ transform: translateY(0); opacity: 1; }
+
+/* Resume template mockups (drawn in CSS, not stock photos, so they actually resemble resumes) */
+.tpl-mock{ width: 100%; height: 100%; background: #F8FAFC; padding: 22px 20px; position: relative; }
+.tpl-mock .tpl-h{ width: 55%; height: 7px; border-radius: 4px; background: #94A3B8; margin-bottom: 8px; }
+.tpl-mock .tpl-l{ width: 100%; height: 5px; border-radius: 3px; background: #E2E8F0; margin-bottom: 6px; }
+.tpl-mock .tpl-l.short{ width: 65%; }
+.tpl-mock .tpl-block{ margin-bottom: 18px; }
+
+.tpl-minimal .tpl-head{ margin-bottom: 20px; }
+.tpl-minimal .tpl-name-line{ width: 70%; height: 12px; border-radius: 4px; background: #0A1412; margin-bottom: 8px; }
+.tpl-minimal .tpl-role-line{ width: 45%; height: 6px; border-radius: 3px; background: var(--primary); }
+
+.tpl-split{ display: flex; padding: 0; }
+.tpl-split .tpl-side{ width: 36%; background: #0A1412; padding: 22px 14px; }
+.tpl-split .tpl-avatar-c{ width: 40px; height: 40px; border-radius: 50%; background: var(--grad-primary); margin-bottom: 16px; }
+.tpl-split .tpl-side-l{ width: 100%; height: 5px; border-radius: 3px; background: rgba(255,255,255,0.25); margin-bottom: 8px; }
+.tpl-split .tpl-side-l.short{ width: 60%; }
+.tpl-split .tpl-main{ flex: 1; padding: 22px 16px; }
+
+.tpl-bold{ padding: 0; }
+.tpl-bold .tpl-band{ height: 70px; background: var(--grad-accent); margin-bottom: 20px; }
+.tpl-bold .tpl-body{ padding: 0 20px; }
+
+.tpl-grid .tpl-head{ margin-bottom: 18px; }
+.tpl-grid .tpl-name-line{ width: 60%; height: 11px; border-radius: 4px; background: #0A1412; }
+.tpl-grid-body{ display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+
+/* ---------- 11. PRICING ---------- */
+.pricing-toggle{
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  margin: -28px auto 56px;
+}
+.pricing-toggle span{ font-size: 14px; color: var(--muted); font-weight: 500; }
+.pricing-toggle span.active-label{ color: var(--text); }
+.switch{
+  width: 50px; height: 28px; border-radius: 100px;
+  background: var(--card-hi);
+  border: 1px solid var(--border-hi);
+  position: relative;
+  transition: background 0.3s;
+}
+.switch::after{
+  content: "";
+  position: absolute; top: 2.5px; left: 3px;
+  width: 21px; height: 21px; border-radius: 50%;
+  background: var(--grad-primary);
+  transition: transform 0.35s var(--ease);
+}
+.switch.on{ background: rgba(16,185,129,0.35); }
+.switch.on::after{ transform: translateX(21px); }
+.save-badge{
+  font-family: var(--font-mono);
+  font-size: 10.5px; font-weight: 700;
+  color: #34D399;
+  background: rgba(52,211,153,0.12);
+  padding: 3px 9px; border-radius: 100px;
+}
+
+.pricing-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+.price-card{
+  position: relative;
+  padding: 38px 30px;
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  border: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  transition: transform 0.5s var(--ease), border-color 0.4s, box-shadow 0.4s;
+}
+.price-card:hover{ transform: translateY(-8px); border-color: var(--border-hi); }
+.price-card.popular{
+  background: linear-gradient(180deg, #12271F 0%, var(--card) 60%);
+  border: 1px solid rgba(59,130,246,0.5);
+  box-shadow: var(--shadow-glow);
+  transform: scale(1.035);
+}
+.price-card.popular:hover{ transform: scale(1.035) translateY(-8px); }
+.popular-badge{
+  position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+  background: var(--grad-primary);
+  font-size: 11.5px; font-weight: 700;
+  padding: 7px 18px; border-radius: 100px;
+  font-family: var(--font-mono);
+  box-shadow: 0 8px 20px rgba(16,185,129,0.45);
+  white-space: nowrap;
+}
+.plan-name{ font-family: var(--font-display); font-size: 1.2rem; margin-bottom: 8px; }
+.plan-desc{ font-size: 13.5px; color: var(--muted); margin-bottom: 24px; }
+.plan-price{ display: flex; align-items: flex-end; gap: 6px; margin-bottom: 4px; }
+.plan-price .amount{ font-family: var(--font-mono); font-size: 2.6rem; font-weight: 700; }
+.plan-price .period{ font-size: 13.5px; color: var(--muted); padding-bottom: 8px; }
+.plan-billed{ font-size: 12px; color: var(--muted); margin-bottom: 28px; }
+.plan-features{ margin-bottom: 30px; flex: 1; }
+.plan-features li{
+  display: flex; align-items: center; gap: 10px;
+  font-size: 14px; color: var(--subtext);
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.plan-features li:last-child{ border-bottom: none; }
+.plan-features li i{ color: #34D399; font-size: 12px; width: 14px; }
+.plan-features li.disabled{ color: var(--muted); opacity: 0.55; }
+.plan-features li.disabled i{ color: var(--muted); }
+
+/* ---------- 12. TESTIMONIALS ---------- */
+.testimonials-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.testimonial-card{
+  padding: 30px 26px;
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  border: 1px solid var(--border);
+  transition: transform 0.5s var(--ease), border-color 0.4s;
+}
+.testimonial-card:hover{ transform: translateY(-6px); border-color: var(--border-hi); }
+.t-stars{ color: #FBBF24; font-size: 13px; margin-bottom: 16px; letter-spacing: 2px; }
+.t-quote{ font-size: 14.5px; color: var(--subtext); margin-bottom: 24px; line-height: 1.7; }
+.t-person{ display: flex; align-items: center; gap: 12px; }
+.t-person img{ width: 42px; height: 42px; border-radius: 50%; object-fit: cover; }
+.t-person-name{ font-size: 13.5px; font-weight: 700; }
+.t-person-role{ font-size: 12px; color: var(--muted); }
+.t-quote-icon{ font-size: 22px; color: rgba(16,185,129,0.4); margin-bottom: 10px; }
+
+/* ---------- 13. FAQ ---------- */
+.faq-list{ max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.faq-item{
+  border-radius: var(--radius-md);
+  background: var(--card);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+.faq-item.open{ border-color: rgba(59,130,246,0.4); }
+.faq-question{
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22px 26px;
+  font-size: 15px; font-weight: 600;
+  gap: 20px;
+}
+.faq-question i{
+  flex-shrink: 0;
+  transition: transform 0.4s var(--ease);
+  color: var(--accent);
+}
+.faq-item.open .faq-question i{ transform: rotate(45deg); }
+.faq-answer{
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s var(--ease), padding 0.4s var(--ease);
+  padding: 0 26px;
+}
+.faq-item.open .faq-answer{ padding: 0 26px 24px; }
+.faq-answer p{ color: var(--subtext); font-size: 14.5px; line-height: 1.7; }
+
+/* ---------- 14. FINAL CTA ---------- */
+.final-cta{
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  padding: 90px 40px;
+  text-align: center;
+  background: var(--grad-full);
+  margin: 0 32px;
+  max-width: calc(var(--container) - 0px);
+  margin: 0 auto;
+}
+.final-cta::before{
+  content:"";
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.18), transparent 45%),
+                     radial-gradient(circle at 80% 80%, rgba(255,255,255,0.12), transparent 45%);
+}
+.final-cta .blob{
+  position: absolute; width: 300px; height: 300px; border-radius: 50%;
+  background: rgba(255,255,255,0.12); filter: blur(60px);
+  animation: blobMove 12s ease-in-out infinite;
+}
+.final-cta h2{
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  position: relative; z-index: 1;
+  margin-bottom: 18px;
+}
+.final-cta p{
+  position: relative; z-index: 1;
+  color: rgba(255,255,255,0.88);
+  max-width: 480px; margin: 0 auto 36px;
+  font-size: 1.05rem;
+}
+.final-cta .cta-row{ position: relative; z-index: 1; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.final-cta .btn-primary{ background: #fff; color: var(--primary); box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+.final-cta .btn-primary::before{ display: none; }
+.final-cta .btn-primary:hover{ transform: translateY(-3px); box-shadow: 0 14px 34px rgba(0,0,0,0.3); }
+.final-cta .btn-ghost{ border-color: rgba(255,255,255,0.4); color: #fff; }
+.final-cta .btn-ghost:hover{ background: rgba(255,255,255,0.14); }
+
+/* ---------- 15. FOOTER ---------- */
+footer{
+  padding: 90px 0 34px;
+  border-top: 1px solid var(--border);
+  margin-top: 60px;
+}
+.footer-grid{
+  display: grid;
+  grid-template-columns: 1.6fr repeat(4, 1fr);
+  gap: 40px;
+  margin-bottom: 70px;
+}
+.footer-brand p{ color: var(--muted); font-size: 14px; margin: 18px 0 24px; max-width: 280px; }
+.footer-social{ display: flex; gap: 10px; }
+.footer-social a{
+  width: 38px; height: 38px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  font-size: 14px; color: var(--subtext);
+  transition: transform 0.35s var(--ease), background 0.35s, color 0.35s;
+}
+.footer-social a:hover{ transform: translateY(-4px); background: var(--grad-primary); color: #fff; border-color: transparent; }
+.footer-col h5{
+  font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--muted); margin-bottom: 20px;
+}
+.footer-col ul{ display: flex; flex-direction: column; gap: 13px; }
+.footer-col a{ font-size: 14px; color: var(--subtext); transition: color 0.3s, padding-left 0.3s; }
+.footer-col a:hover{ color: var(--text); padding-left: 4px; }
+
+.newsletter-box{
+  display: flex; gap: 10px; margin-top: 4px;
+  border-radius: 100px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border-hi);
+  padding: 5px 5px 5px 18px;
+  max-width: 320px;
+}
+.newsletter-box input{
+  flex: 1; background: none; border: none; outline: none;
+  color: var(--text); font-size: 13.5px; font-family: var(--font-body);
+}
+.newsletter-box input::placeholder{ color: var(--muted); }
+.newsletter-box button{
+  background: var(--grad-primary);
+  color: #fff; font-size: 12.5px; font-weight: 700;
+  padding: 10px 18px; border-radius: 100px;
+  white-space: nowrap;
+}
+
+.footer-bottom{
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 30px; border-top: 1px solid var(--border);
+  font-size: 13px; color: var(--muted); flex-wrap: wrap; gap: 12px;
+}
+.footer-bottom-links{ display: flex; gap: 24px; }
+.footer-bottom-links a{ color: var(--muted); transition: color 0.3s; }
+.footer-bottom-links a:hover{ color: var(--text); }
+
+/* ---------- Back to top ---------- */
+.back-to-top{
+  position: fixed; bottom: 28px; right: 28px; z-index: 500;
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--grad-primary);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 10px 26px rgba(16,185,129,0.4);
+  opacity: 0; visibility: hidden; transform: translateY(12px);
+  transition: opacity 0.4s var(--ease), transform 0.4s var(--ease), visibility 0.4s;
+}
+.back-to-top.show{ opacity: 1; visibility: visible; transform: translateY(0); }
+.back-to-top:hover{ transform: translateY(-4px); }
+
+/* ---------- Ripple ---------- */
+.ripple-el{
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  transform: scale(0);
+  pointer-events: none;
+  animation: ripple 0.7s ease-out forwards;
+}
+
+/* ---------- 16. RESPONSIVE ---------- */
+@media (max-width: 1080px){
+  .hero-grid{ grid-template-columns: 1fr; }
+  .hero-visual{ height: 460px; margin-top: 20px; }
+  .features-grid{ grid-template-columns: repeat(2, 1fr); }
+  .templates-grid{ grid-template-columns: repeat(2, 1fr); }
+  .footer-grid{ grid-template-columns: 1fr 1fr; }
+  .db-panels{ grid-template-columns: 1fr; }
+}
+
+@media (max-width: 860px){
+  .nav-links{ display: none; }
+  .nav-links.mobile-open{
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%; left: 20px; right: 20px;
+    margin-top: 10px;
+    background: rgba(15,23,42,0.97);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border-hi);
+    border-radius: 16px;
+    padding: 10px;
+    animation: entranceDrop 0.35s var(--ease) both;
+  }
+  .nav-links.mobile-open a{ padding: 13px 16px; }
+  .nav-toggle{ display: flex; }
+  section{ padding: 90px 0; }
+  .pricing-grid, .testimonials-grid{ grid-template-columns: 1fr; }
+  .price-card.popular{ transform: none; }
+  .price-card.popular:hover{ transform: translateY(-8px); }
+  .steps-wrap{ grid-template-columns: 1fr; gap: 56px; }
+  .steps-line{ display: none; }
+  .dashboard-body{ grid-template-columns: 1fr; }
+  .db-sidebar{ display: none; }
+  .db-stats-row{ grid-template-columns: 1fr; }
+  .nav-login{ display: none; }
+}
+
+@media (max-width: 640px){
+  .container{ padding: 0 20px; }
+  .hero{ padding-top: 140px; }
+  .hero-copy p.lead{ max-width: 100%; }
+  .hero-cta{ flex-direction: column; align-items: stretch; }
+  .hero-cta .btn{ width: 100%; }
+  .features-grid{ grid-template-columns: 1fr; }
+  .templates-grid{ grid-template-columns: 1fr 1fr; }
+  .footer-grid{ grid-template-columns: 1fr; gap: 34px; }
+  .footer-bottom{ flex-direction: column; align-items: flex-start; }
+  .final-cta{ margin: 0 20px; padding: 60px 24px; }
+  .hero-visual{ height: 380px; }
+  .ats-card{ width: 150px; right: 0; }
+  .ai-widget{ width: 190px; left: 0; }
+  .resume-card{ width: 240px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE LOADER ============ -->
+<div id="loader">
+  <div class="loader-mark"><div class="loader-ring"></div> ResumeAI</div>
+</div>
+
+<!-- ============ BACK TO TOP ============ -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<!-- ============ 4. NAVIGATION ============ -->
+<header id="siteHeader">
+  <div class="container">
+    <nav>
+      <a href="#top" class="logo">
+        <span class="logo-mark"><i class="fa-solid fa-sparkles"></i></span>
+        ResumeAI
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#templates">Templates</a></li>
+        <li><a href="#dashboard">Dashboard</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#" class="nav-login">Log in</a>
+        <a href="#pricing" class="btn btn-primary btn-sm magnetic">Get Started <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ 5. HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+  <div class="hero-glow-orb" id="parallaxOrb"></div>
+  <div class="particles" id="particles"></div>
+
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow" data-reveal><i class="fa-solid fa-wand-magic-sparkles"></i> AI Resume Intelligence</div>
+        <h1 data-reveal data-reveal-delay="1">
+          Create Smarter.<br>
+          <span class="text-grad">Get Hired Faster.</span>
+        </h1>
+        <p class="lead" data-reveal data-reveal-delay="2">
+          ResumeAI turns your work history into an ATS-optimized, recruiter-ready resume in minutes — powered by AI that knows what hiring managers actually look for.
+        </p>
+        <div class="hero-cta" data-reveal data-reveal-delay="3">
+          <a href="#pricing" class="btn btn-primary magnetic">Build My Resume <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="#dashboard" class="btn btn-ghost magnetic"><i class="fa-solid fa-play"></i> Watch Demo</a>
+        </div>
+        <div class="hero-proof" data-reveal data-reveal-delay="4">
+          <div class="avatar-stack">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&q=80" alt="User">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&q=80" alt="User">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&q=80" alt="User">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&q=80" alt="User">
+          </div>
+          <div>
+            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <div class="proof-text"><strong>50,000+</strong> resumes built this month</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual" data-reveal="scale" data-reveal-delay="2">
+        <div class="hv-stage" id="hvStage">
+
+          <div class="resume-card glass">
+            <div class="rc-top">
+              <img class="rc-avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&q=80" alt="">
+              <div>
+                <div class="rc-name">Sarah Chen</div>
+                <div class="rc-role">Senior Product Designer</div>
+              </div>
+            </div>
+            <div class="resume-line w-95"></div>
+            <div class="resume-line w-80"></div>
+            <div class="resume-line w-60"></div>
+            <div class="resume-line w-40" style="margin-bottom:0;"></div>
+            <div class="rc-tags">
+              <span class="rc-tag">Figma</span>
+              <span class="rc-tag">Product Strategy</span>
+              <span class="rc-tag">UX Research</span>
+            </div>
+          </div>
+
+          <div class="ats-card glass">
+            <div class="ats-label">ATS Score</div>
+            <div class="ats-ring-wrap">
+              <svg width="96" height="96" viewBox="0 0 96 96">
+                <defs>
+                  <linearGradient id="atsGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#06B6D4"/>
+                    <stop offset="100%" stop-color="#10B981"/>
+                  </linearGradient>
+                </defs>
+                <circle class="ats-ring-bg" cx="48" cy="48" r="40"></circle>
+                <circle class="ats-ring-fg" id="atsRing" cx="48" cy="48" r="40"></circle>
+              </svg>
+              <span class="ats-score-num" id="atsScoreNum">0</span>
+            </div>
+            <div class="ats-score-sub"><span class="ats-score-good">Excellent</span> match</div>
+          </div>
+
+          <div class="ai-widget glass">
+            <div class="ai-widget-top">
+              <span class="ai-widget-dot"></span>
+              <span class="ai-widget-title">ResumeAI Assistant</span>
+            </div>
+            <div class="ai-widget-msg" id="typingMsg"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-cue"><span>Scroll</span><div class="mouse"></div></div>
+</section>
+
+<!-- ============ 6. TRUSTED COMPANIES ============ -->
+<section class="trusted" data-reveal>
+  <div class="container">
+    <div class="trusted-label">Trusted by job seekers who now work at</div>
+    <div class="marquee">
+      <div class="marquee-track" id="marqueeTrack">
+        <span class="marquee-item"><i class="fa-brands fa-google"></i> Google</span>
+        <span class="marquee-item"><i class="fa-brands fa-microsoft"></i> Microsoft</span>
+        <span class="marquee-item"><i class="fa-brands fa-amazon"></i> Amazon</span>
+        <span class="marquee-item"><i class="fa-brands fa-apple"></i> Apple</span>
+        <span class="marquee-item"><i class="fa-brands fa-meta"></i> Meta</span>
+        <span class="marquee-item"><i class="fa-brands fa-spotify"></i> Spotify</span>
+        <span class="marquee-item"><i class="fa-brands fa-slack"></i> Slack</span>
+        <span class="marquee-item"><i class="fa-brands fa-airbnb"></i> Airbnb</span>
+        <span class="marquee-item"><i class="fa-brands fa-uber"></i> Uber</span>
+        <span class="marquee-item"><i class="fa-brands fa-netflix"></i> Netflix</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. AI FEATURES ============ -->
+<section id="features">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow" data-reveal><i class="fa-solid fa-bolt"></i> Capabilities</div>
+      <h2 data-reveal>Everything you need to land the interview</h2>
+      <p data-reveal>Six AI-powered tools that work together to turn your experience into an offer.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card" data-reveal data-reveal-delay="1">
+        <div class="feature-icon"><i class="fa-solid fa-file-pen"></i></div>
+        <h3>Resume Builder</h3>
+        <p>Drag-and-drop editor with real-time AI phrasing suggestions as you type — no blank page anxiety.</p>
+        <a href="#" class="feature-link">Explore builder <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="feature-card" data-reveal data-reveal-delay="2">
+        <div class="feature-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+        <h3>Cover Letter Generator</h3>
+        <p>Generate a tailored cover letter from your resume and a job post in under 30 seconds.</p>
+        <a href="#" class="feature-link">Explore generator <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="feature-card" data-reveal data-reveal-delay="3">
+        <div class="feature-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+        <h3>ATS Resume Checker</h3>
+        <p>Scan against real applicant-tracking systems and fix formatting issues before you hit apply.</p>
+        <a href="#" class="feature-link">Check my score <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="feature-card" data-reveal data-reveal-delay="1">
+        <div class="feature-icon"><i class="fa-solid fa-lightbulb"></i></div>
+        <h3>AI Suggestions</h3>
+        <p>Line-by-line rewrite suggestions that quantify your impact and mirror the job description's language.</p>
+        <a href="#" class="feature-link">See suggestions <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="feature-card" data-reveal data-reveal-delay="2">
+        <div class="feature-icon"><i class="fa-solid fa-layer-group"></i></div>
+        <h3>Resume Templates</h3>
+        <p>40+ recruiter-approved layouts across every industry, fully customizable in one click.</p>
+        <a href="#templates" class="feature-link">Browse templates <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="feature-card" data-reveal data-reveal-delay="3">
+        <div class="feature-icon"><i class="fa-solid fa-file-export"></i></div>
+        <h3>One Click Export</h3>
+        <p>Export to PDF, DOCX, or a shareable link — pixel-perfect on every device and printer.</p>
+        <a href="#" class="feature-link">See export options <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. DASHBOARD PREVIEW ============ -->
+<section id="dashboard" class="dashboard-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow" data-reveal><i class="fa-solid fa-gauge-high"></i> Product</div>
+      <h2 data-reveal>Your career, in one dashboard</h2>
+      <p data-reveal>Track every application, edit your resume, and watch your ATS score climb in real time.</p>
+    </div>
+
+    <div class="dashboard-frame" data-reveal="scale">
+      <div class="dashboard-topbar">
+        <span class="dashboard-dot red"></span>
+        <span class="dashboard-dot yellow"></span>
+        <span class="dashboard-dot green"></span>
+        <span class="db-url"><i class="fa-solid fa-lock" style="font-size:10px;margin-right:6px;"></i>app.resumeai.com/dashboard</span>
+      </div>
+
+      <div class="dashboard-body">
+        <div class="db-sidebar">
+          <div class="db-nav-item active"><i class="fa-solid fa-grid-2"></i> Overview</div>
+          <div class="db-nav-item"><i class="fa-solid fa-file-lines"></i> Resume Editor</div>
+          <div class="db-nav-item"><i class="fa-solid fa-magnifying-glass-chart"></i> ATS Score</div>
+          <div class="db-nav-item"><i class="fa-solid fa-chart-line"></i> Analytics</div>
+          <div class="db-nav-item"><i class="fa-solid fa-user"></i> Profile</div>
+          <div class="db-nav-item"><i class="fa-solid fa-folder-open"></i> Documents</div>
+        </div>
+
+        <div class="db-main">
+          <div class="db-header-row">
+            <div>
+              <h4>Welcome back, Sarah</h4>
+              <p>Here's how your job search is trending this week.</p>
+            </div>
+            <div class="db-badges">
+              <span class="db-badge"><i class="fa-solid fa-circle" style="color:#34D399;font-size:6px;"></i> AI Active</span>
+              <span class="db-badge">Pro Plan</span>
+            </div>
+          </div>
+
+          <div class="db-stats-row">
+            <div class="db-stat-card">
+              <div class="db-stat-top">
+                <span class="db-stat-icon i1"><i class="fa-solid fa-paper-plane"></i></span>
+                <span class="db-stat-change">+18%</span>
+              </div>
+              <div class="db-stat-num" data-counter="128">0</div>
+              <div class="db-stat-label">Applications sent</div>
+            </div>
+            <div class="db-stat-card">
+              <div class="db-stat-top">
+                <span class="db-stat-icon i2"><i class="fa-solid fa-eye"></i></span>
+                <span class="db-stat-change">+9%</span>
+              </div>
+              <div class="db-stat-num" data-counter="94">0</div>
+              <div class="db-stat-label">Recruiter views</div>
+            </div>
+            <div class="db-stat-card">
+              <div class="db-stat-top">
+                <span class="db-stat-icon i3"><i class="fa-solid fa-calendar-check"></i></span>
+                <span class="db-stat-change">+32%</span>
+              </div>
+              <div class="db-stat-num" data-counter="21">0</div>
+              <div class="db-stat-label">Interviews booked</div>
+            </div>
+          </div>
+
+          <div class="db-panels">
+            <div class="db-panel">
+              <h5>Applications by week</h5>
+              <div class="chart-bars" id="chartBars">
+                <div class="chart-bar" style="height:38%"><span>W1</span></div>
+                <div class="chart-bar" style="height:55%"><span>W2</span></div>
+                <div class="chart-bar" style="height:44%"><span>W3</span></div>
+                <div class="chart-bar" style="height:72%"><span>W4</span></div>
+                <div class="chart-bar" style="height:63%"><span>W5</span></div>
+                <div class="chart-bar" style="height:90%"><span>W6</span></div>
+              </div>
+            </div>
+            <div class="db-panel">
+              <h5>Resume health</h5>
+              <div class="mini-rings-row">
+                <div class="mini-ring" data-ring="81" data-ring-color="#10B981">
+                  <svg width="72" height="72" viewBox="0 0 72 72">
+                    <circle class="mini-ring-bg" cx="36" cy="36" r="30"></circle>
+                    <circle class="mini-ring-fg" cx="36" cy="36" r="30" stroke="#10B981"></circle>
+                  </svg>
+                  <span class="mini-ring-num">0%</span>
+                  <span class="mini-ring-label">Keyword match</span>
+                </div>
+                <div class="mini-ring" data-ring="95" data-ring-color="#06B6D4">
+                  <svg width="72" height="72" viewBox="0 0 72 72">
+                    <circle class="mini-ring-bg" cx="36" cy="36" r="30"></circle>
+                    <circle class="mini-ring-fg" cx="36" cy="36" r="30" stroke="#06B6D4"></circle>
+                  </svg>
+                  <span class="mini-ring-num">0%</span>
+                  <span class="mini-ring-label">Formatting</span>
+                </div>
+                <div class="mini-ring" data-ring="88" data-ring-color="#34D399">
+                  <svg width="72" height="72" viewBox="0 0 72 72">
+                    <circle class="mini-ring-bg" cx="36" cy="36" r="30"></circle>
+                    <circle class="mini-ring-fg" cx="36" cy="36" r="30" stroke="#34D399"></circle>
+                  </svg>
+                  <span class="mini-ring-num">0%</span>
+                  <span class="mini-ring-label">Readability</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. HOW IT WORKS ============ -->
+<section id="how">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow" data-reveal><i class="fa-solid fa-diagram-project"></i> Process</div>
+      <h2 data-reveal>Three steps to your next offer</h2>
+      <p data-reveal>No design skills, no guesswork — just upload and let the AI do the heavy lifting.</p>
+    </div>
+
+    <div class="steps-wrap">
+      <div class="steps-line"></div>
+
+      <div class="step-card" data-reveal data-reveal-delay="1">
+        <div class="step-num"><span>01</span></div>
+        <div class="step-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+        <h3>Upload Resume</h3>
+        <p>Drop in your existing resume or LinkedIn profile — PDF, DOCX, or plain text all work.</p>
+      </div>
+
+      <div class="step-card" data-reveal data-reveal-delay="2">
+        <div class="step-num"><span>02</span></div>
+        <div class="step-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+        <h3>AI Improves Resume</h3>
+        <p>Our model rewrites weak bullet points, adds missing keywords, and fixes ATS formatting issues.</p>
+      </div>
+
+      <div class="step-card" data-reveal data-reveal-delay="3">
+        <div class="step-num"><span>03</span></div>
+        <div class="step-icon"><i class="fa-solid fa-file-arrow-down"></i></div>
+        <h3>Download Professional Resume</h3>
+        <p>Export a polished, recruiter-ready resume in seconds — ready to send with confidence.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. RESUME TEMPLATES ============ -->
+<section id="templates">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow" data-reveal><i class="fa-solid fa-swatchbook"></i> Templates</div>
+      <h2 data-reveal>Designed to pass the six-second scan</h2>
+      <p data-reveal>Every template is ATS-tested and built with real hiring-manager feedback.</p>
+    </div>
+
+    <div class="templates-grid">
+
+      <div class="template-card" data-reveal data-reveal-delay="1">
+        <span class="template-badge">Most popular</span>
+        <div class="tpl-mock tpl-minimal">
+          <div class="tpl-head"><div class="tpl-name-line"></div><div class="tpl-role-line"></div></div>
+          <div class="tpl-body">
+            <div class="tpl-block"><div class="tpl-h"></div><div class="tpl-l"></div><div class="tpl-l short"></div></div>
+            <div class="tpl-block"><div class="tpl-h"></div><div class="tpl-l"></div><div class="tpl-l"></div><div class="tpl-l short"></div></div>
+          </div>
+        </div>
+        <div class="template-overlay">
+          <h4>Minimalist</h4>
+          <p>Clean single-column, ideal for tech &amp; product roles</p>
+          <span class="template-preview-btn"><i class="fa-solid fa-eye"></i> Preview</span>
+        </div>
+      </div>
+
+      <div class="template-card" data-reveal data-reveal-delay="2">
+        <div class="tpl-mock tpl-split">
+          <div class="tpl-side"><div class="tpl-avatar-c"></div><div class="tpl-side-l"></div><div class="tpl-side-l"></div><div class="tpl-side-l short"></div></div>
+          <div class="tpl-main">
+            <div class="tpl-h"></div><div class="tpl-l"></div><div class="tpl-l"></div>
+            <div class="tpl-h" style="margin-top:12px;"></div><div class="tpl-l"></div><div class="tpl-l short"></div>
+          </div>
+        </div>
+        <div class="template-overlay">
+          <h4>Executive Split</h4>
+          <p>Sidebar layout for senior &amp; leadership profiles</p>
+          <span class="template-preview-btn"><i class="fa-solid fa-eye"></i> Preview</span>
+        </div>
+      </div>
+
+      <div class="template-card" data-reveal data-reveal-delay="3">
+        <div class="tpl-mock tpl-bold">
+          <div class="tpl-band"></div>
+          <div class="tpl-body">
+            <div class="tpl-block"><div class="tpl-h"></div><div class="tpl-l"></div><div class="tpl-l short"></div></div>
+            <div class="tpl-block"><div class="tpl-h"></div><div class="tpl-l"></div><div class="tpl-l"></div></div>
+          </div>
+        </div>
+        <div class="template-overlay">
+          <h4>Bold Header</h4>
+          <p>Color-block header for creative &amp; design roles</p>
+          <span class="template-preview-btn"><i class="fa-solid fa-eye"></i> Preview</span>
+        </div>
+      </div>
+
+      <div class="template-card" data-reveal data-reveal-delay="4">
+        <span class="template-badge">New</span>
+        <div class="tpl-mock tpl-grid">
+          <div class="tpl-head"><div class="tpl-name-line"></div></div>
+          <div class="tpl-grid-body">
+            <div class="tpl-block"><div class="tpl-h"></div><div class="tpl-l"></div></div>
+            <div class="tpl-block"><div class="tpl-h"></div><div class="tpl-l"></div></div>
+            <div class="tpl-block"><div class="tpl-h"></div><div class="tpl-l"></div></div>
+            <div class="tpl-block"><div class="tpl-h"></div><div class="tpl-l"></div></div>
+          </div>
+        </div>
+        <div class="template-overlay">
+          <h4>Modular Grid</h4>
+          <p>Two-column grid, great for career-changers</p>
+          <span class="template-preview-btn"><i class="fa-solid fa-eye"></i> Preview</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11. PRICING ============ -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow" data-reveal><i class="fa-solid fa-tags"></i> Pricing</div>
+      <h2 data-reveal>Simple pricing, serious results</h2>
+      <p data-reveal>Start free. Upgrade when you're ready to apply at scale.</p>
+    </div>
+
+    <div class="pricing-toggle" data-reveal>
+      <span class="active-label" id="labelMonthly">Monthly</span>
+      <button class="switch" id="pricingSwitch" aria-label="Toggle annual pricing"></button>
+      <span id="labelAnnual">Annual</span>
+      <span class="save-badge">Save 20%</span>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="price-card" data-reveal data-reveal-delay="1">
+        <div class="plan-name">Starter</div>
+        <div class="plan-desc">For your first AI-optimized resume.</div>
+        <div class="plan-price"><span class="amount">$0</span><span class="period">/ mo</span></div>
+        <div class="plan-billed">Free forever</div>
+        <ul class="plan-features">
+          <li><i class="fa-solid fa-circle-check"></i> 1 AI resume</li>
+          <li><i class="fa-solid fa-circle-check"></i> 3 templates</li>
+          <li><i class="fa-solid fa-circle-check"></i> Basic ATS check</li>
+          <li class="disabled"><i class="fa-solid fa-circle-xmark"></i> Cover letter generator</li>
+          <li class="disabled"><i class="fa-solid fa-circle-xmark"></i> Priority AI suggestions</li>
+        </ul>
+        <a href="#" class="btn btn-ghost btn-block magnetic">Get Started</a>
+      </div>
+
+      <div class="price-card popular" data-reveal data-reveal-delay="2">
+        <span class="popular-badge">Most Popular</span>
+        <div class="plan-name">Professional</div>
+        <div class="plan-desc">For active job seekers who want results.</div>
+        <div class="plan-price"><span class="amount" data-price-monthly="19" data-price-annual="15">$19</span><span class="period">/ mo</span></div>
+        <div class="plan-billed">Billed monthly, cancel anytime</div>
+        <ul class="plan-features">
+          <li><i class="fa-solid fa-circle-check"></i> Unlimited AI resumes</li>
+          <li><i class="fa-solid fa-circle-check"></i> All 40+ templates</li>
+          <li><i class="fa-solid fa-circle-check"></i> Advanced ATS checker</li>
+          <li><i class="fa-solid fa-circle-check"></i> AI cover letter generator</li>
+          <li><i class="fa-solid fa-circle-check"></i> Priority AI suggestions</li>
+        </ul>
+        <a href="#" class="btn btn-primary btn-block magnetic">Get Started</a>
+      </div>
+
+      <div class="price-card" data-reveal data-reveal-delay="3">
+        <div class="plan-name">Business</div>
+        <div class="plan-desc">For teams and career coaches.</div>
+        <div class="plan-price"><span class="amount" data-price-monthly="49" data-price-annual="39">$49</span><span class="period">/ mo</span></div>
+        <div class="plan-billed">Billed monthly, cancel anytime</div>
+        <ul class="plan-features">
+          <li><i class="fa-solid fa-circle-check"></i> Everything in Professional</li>
+          <li><i class="fa-solid fa-circle-check"></i> 10 team seats</li>
+          <li><i class="fa-solid fa-circle-check"></i> Client management dashboard</li>
+          <li><i class="fa-solid fa-circle-check"></i> White-label exports</li>
+          <li><i class="fa-solid fa-circle-check"></i> Dedicated support</li>
+        </ul>
+        <a href="#" class="btn btn-ghost btn-block magnetic">Contact Sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 12. TESTIMONIALS ============ -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow" data-reveal><i class="fa-solid fa-comment-dots"></i> Testimonials</div>
+      <h2 data-reveal>Loved by job seekers everywhere</h2>
+      <p data-reveal>Real people, real offers — powered by ResumeAI.</p>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card" data-reveal data-reveal-delay="1">
+        <div class="t-quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">I rewrote my resume with ResumeAI on a Sunday night and had two interview requests by Wednesday. The ATS checker alone was worth it.</p>
+        <div class="t-person">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&q=80" alt="Marcus Lee">
+          <div>
+            <div class="t-person-name">Marcus Lee</div>
+            <div class="t-person-role">Software Engineer, hired at Stripe</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card" data-reveal data-reveal-delay="2">
+        <div class="t-quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">The AI suggestions actually sound like me, just sharper. I went from generic bullet points to quantified impact statements in minutes.</p>
+        <div class="t-person">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&q=80" alt="Priya Nair">
+          <div>
+            <div class="t-person-name">Priya Nair</div>
+            <div class="t-person-role">Marketing Lead, hired at Notion</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card" data-reveal data-reveal-delay="3">
+        <div class="t-quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">As someone switching careers, the templates gave my resume instant credibility. My interview rate literally tripled.</p>
+        <div class="t-person">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&q=80" alt="Daniel Osei">
+          <div>
+            <div class="t-person-name">Daniel Osei</div>
+            <div class="t-person-role">Data Analyst, hired at Spotify</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 13. FAQ ============ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow" data-reveal><i class="fa-solid fa-circle-question"></i> FAQ</div>
+      <h2 data-reveal>Questions, answered</h2>
+      <p data-reveal>Everything you need to know before you start building.</p>
+    </div>
+
+    <div class="faq-list" data-reveal>
+      <div class="faq-item open">
+        <div class="faq-question">Is ResumeAI actually ATS-friendly? <i class="fa-solid fa-plus"></i></div>
+        <div class="faq-answer"><p>Yes. Every template is tested against the applicant-tracking systems used by Workday, Greenhouse, Lever, and iCIMS, and our checker flags formatting that could get your resume auto-rejected.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Do I need writing or design experience? <i class="fa-solid fa-plus"></i></div>
+        <div class="faq-answer"><p>Not at all. Drop in your existing resume or LinkedIn profile and the AI restructures, rewrites, and formats everything for you — you can edit any line afterward.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Can I cancel my subscription anytime? <i class="fa-solid fa-plus"></i></div>
+        <div class="faq-answer"><p>Yes, plans are month-to-month with no lock-in. Cancel from your billing settings and you'll keep access until the end of your current period.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">What file formats can I export to? <i class="fa-solid fa-plus"></i></div>
+        <div class="faq-answer"><p>Export to PDF or DOCX, or share a live link that updates automatically whenever you edit your resume.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Is my data kept private? <i class="fa-solid fa-plus"></i></div>
+        <div class="faq-answer"><p>Your resume data is encrypted at rest and never sold or shared with third parties. You can permanently delete your account and data at any time.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 14. FINAL CTA ============ -->
+<section id="contact">
+  <div class="container">
+    <div class="final-cta" data-reveal="scale">
+      <div class="blob" style="top:-10%; left:-6%;"></div>
+      <div class="blob" style="bottom:-14%; right:-6%;"></div>
+      <h2>Your next job is one resume away</h2>
+      <p>Join 50,000+ job seekers who used ResumeAI to write a resume that actually gets read.</p>
+      <div class="cta-row">
+        <a href="#pricing" class="btn btn-primary magnetic">Build My Resume Free <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="#dashboard" class="btn btn-ghost magnetic">See it in Action</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 15. FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="logo">
+          <span class="logo-mark"><i class="fa-solid fa-sparkles"></i></span>
+          ResumeAI
+        </a>
+        <p>AI-powered resumes that get past the bots and in front of real hiring managers.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Product</h5>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#templates">Templates</a></li>
+          <li><a href="#dashboard">Dashboard</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Resources</h5>
+        <ul>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Resume Guide</a></li>
+          <li><a href="#">Interview Tips</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Stay in the loop</h5>
+        <p style="color:var(--muted); font-size:13.5px; margin-bottom:14px;">Career tips &amp; product updates, monthly.</p>
+        <form class="newsletter-box" id="newsletterForm">
+          <input type="email" placeholder="Your email" required>
+          <button type="submit">Join</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 ResumeAI. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- PAGE LOADER ---------- */
+  window.addEventListener("load", function(){
+    var loader = document.getElementById("loader");
+    setTimeout(function(){ loader.classList.add("hidden"); }, 500);
+  });
+
+  /* ---------- STICKY NAV ---------- */
+  var header = document.getElementById("siteHeader");
+  function onScrollHeader(){
+    if (window.scrollY > 40) header.classList.add("scrolled");
+    else header.classList.remove("scrolled");
+  }
+  window.addEventListener("scroll", onScrollHeader, { passive: true });
+  onScrollHeader();
+
+  /* ---------- MOBILE NAV TOGGLE ---------- */
+  var navToggle = document.getElementById("navToggle");
+  var navLinks = document.querySelector(".nav-links");
+  var navIcon = navToggle.querySelector("i");
+  function closeMobileNav(){
+    navLinks.classList.remove("mobile-open");
+    navIcon.className = "fa-solid fa-bars";
+  }
+  navToggle.addEventListener("click", function(){
+    var open = navLinks.classList.toggle("mobile-open");
+    navIcon.className = open ? "fa-solid fa-xmark" : "fa-solid fa-bars";
+  });
+  document.querySelectorAll(".nav-links a").forEach(function(a){
+    a.addEventListener("click", closeMobileNav);
+  });
+
+  /* ---------- SCROLL REVEAL ---------- */
+  var revealEls = document.querySelectorAll("[data-reveal]");
+  var revealObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting){
+        entry.target.classList.add("in-view");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: "0px 0px -60px 0px" });
+  revealEls.forEach(function(el){ revealObserver.observe(el); });
+
+  /* ---------- BACK TO TOP ---------- */
+  var backToTop = document.getElementById("backToTop");
+  window.addEventListener("scroll", function(){
+    if (window.scrollY > 700) backToTop.classList.add("show");
+    else backToTop.classList.remove("show");
+  }, { passive: true });
+  backToTop.addEventListener("click", function(){
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  /* ---------- HERO MOUSE PARALLAX ---------- */
+  var hvStage = document.getElementById("hvStage");
+  var orb = document.getElementById("parallaxOrb");
+  var heroSection = document.querySelector(".hero");
+  if (heroSection){
+    heroSection.addEventListener("mousemove", function(e){
+      var rect = heroSection.getBoundingClientRect();
+      var x = (e.clientX - rect.left) / rect.width - 0.5;
+      var y = (e.clientY - rect.top) / rect.height - 0.5;
+      if (hvStage){
+        hvStage.style.transform = "rotateY(" + (x * 8) + "deg) rotateX(" + (y * -8) + "deg)";
+      }
+      if (orb){
+        orb.style.transform = "translate(" + (x * 40) + "px," + (y * 40) + "px)";
+      }
+    });
+    heroSection.addEventListener("mouseleave", function(){
+      if (hvStage) hvStage.style.transform = "rotateY(0deg) rotateX(0deg)";
+    });
+  }
+
+  /* ---------- FLOATING PARTICLES ---------- */
+  var particlesWrap = document.getElementById("particles");
+  if (particlesWrap){
+    var count = window.innerWidth < 640 ? 10 : 22;
+    for (var i = 0; i < count; i++){
+      var p = document.createElement("span");
+      p.className = "particle";
+      p.style.left = Math.random() * 100 + "%";
+      p.style.top = Math.random() * 100 + "%";
+      p.style.animationDuration = (5 + Math.random() * 6) + "s";
+      p.style.animationDelay = (Math.random() * 5) + "s";
+      p.style.opacity = (0.25 + Math.random() * 0.4).toFixed(2);
+      var scale = (0.5 + Math.random() * 1.2).toFixed(2);
+      p.style.transform = "scale(" + scale + ")";
+      particlesWrap.appendChild(p);
+    }
+  }
+
+  /* ---------- ATS SCORE RING COUNT-UP ---------- */
+  var atsRing = document.getElementById("atsRing");
+  var atsNum = document.getElementById("atsScoreNum");
+  var atsAnimated = false;
+  function animateATS(){
+    if (atsAnimated || !atsRing) return;
+    atsAnimated = true;
+    var target = 94;
+    var circumference = 251;
+    var offset = circumference - (target / 100) * circumference;
+    atsRing.style.strokeDashoffset = offset;
+    var cur = 0;
+    var step = function(){
+      cur += 2;
+      if (cur >= target){ cur = target; }
+      atsNum.textContent = cur;
+      if (cur < target) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  var atsCardEl = document.querySelector(".ats-card");
+  if (atsCardEl){
+    var atsObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){ animateATS(); atsObserver.disconnect(); }
+      });
+    }, { threshold: 0.4 });
+    atsObserver.observe(atsCardEl);
+  }
+
+  /* ---------- AI WIDGET TYPING ANIMATION ---------- */
+  var typingEl = document.getElementById("typingMsg");
+  var typingMessages = [
+    "Rewriting your summary for impact...",
+    "Added 6 missing keywords from the job post.",
+    "Your ATS score just went from 71 to 94.",
+    "Quantifying your achievements with real numbers..."
+  ];
+  var msgIndex = 0, charIndex = 0, deleting = false;
+  function typeLoop(){
+    if (!typingEl) return;
+    var full = typingMessages[msgIndex];
+    if (!deleting){
+      charIndex++;
+      typingEl.innerHTML = full.slice(0, charIndex) + '<span class="typing-cursor"></span>';
+      if (charIndex === full.length){
+        deleting = true;
+        setTimeout(typeLoop, 1600);
+        return;
+      }
+    } else {
+      charIndex--;
+      typingEl.innerHTML = full.slice(0, charIndex) + '<span class="typing-cursor"></span>';
+      if (charIndex === 0){
+        deleting = false;
+        msgIndex = (msgIndex + 1) % typingMessages.length;
+      }
+    }
+    setTimeout(typeLoop, deleting ? 22 : 38);
+  }
+  typeLoop();
+
+  /* ---------- COUNTER ANIMATIONS (dashboard stats) ---------- */
+  var counters = document.querySelectorAll("[data-counter]");
+  var counterObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      var target = parseInt(el.getAttribute("data-counter"), 10);
+      var cur = 0;
+      var incr = Math.max(1, Math.ceil(target / 50));
+      var tick = function(){
+        cur += incr;
+        if (cur >= target) cur = target;
+        el.textContent = cur;
+        if (cur < target) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+      counterObserver.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(function(c){ counterObserver.observe(c); });
+
+  /* ---------- MINI RING ANIMATIONS (resume health) ---------- */
+  var miniRings = document.querySelectorAll(".mini-ring");
+  if (miniRings.length){
+    var ringObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        var target = parseInt(el.getAttribute("data-ring"), 10);
+        var fg = el.querySelector(".mini-ring-fg");
+        var numEl = el.querySelector(".mini-ring-num");
+        var circumference = 188.5;
+        var offset = circumference - (target / 100) * circumference;
+        fg.style.strokeDashoffset = offset;
+        var cur = 0;
+        var step = function(){
+          cur += 2;
+          if (cur >= target) cur = target;
+          numEl.textContent = cur + "%";
+          if (cur < target) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+        ringObserver.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    miniRings.forEach(function(r){ ringObserver.observe(r); });
+  }
+
+  /* ---------- ANIMATED CHART BARS ---------- */
+  var chartBars = document.getElementById("chartBars");
+  if (chartBars){
+    var barsEls = chartBars.querySelectorAll(".chart-bar");
+    var barObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          barsEls.forEach(function(bar, idx){
+            setTimeout(function(){ bar.style.transform = "scaleY(1)"; }, idx * 90);
+          });
+          barObserver.disconnect();
+        }
+      });
+    }, { threshold: 0.4 });
+    barObserver.observe(chartBars);
+  }
+
+  /* ---------- MARQUEE DUPLICATE FOR SEAMLESS LOOP ---------- */
+  var marqueeTrack = document.getElementById("marqueeTrack");
+  if (marqueeTrack){
+    marqueeTrack.innerHTML += marqueeTrack.innerHTML;
+  }
+
+  /* ---------- PRICING TOGGLE ---------- */
+  var pricingSwitch = document.getElementById("pricingSwitch");
+  var labelMonthly = document.getElementById("labelMonthly");
+  var labelAnnual = document.getElementById("labelAnnual");
+  var priceAmounts = document.querySelectorAll("[data-price-monthly]");
+  var isAnnual = false;
+  pricingSwitch.addEventListener("click", function(){
+    isAnnual = !isAnnual;
+    pricingSwitch.classList.toggle("on", isAnnual);
+    labelMonthly.classList.toggle("active-label", !isAnnual);
+    labelAnnual.classList.toggle("active-label", isAnnual);
+    priceAmounts.forEach(function(el){
+      var val = isAnnual ? el.getAttribute("data-price-annual") : el.getAttribute("data-price-monthly");
+      el.textContent = "$" + val;
+    });
+    document.querySelectorAll(".plan-billed").forEach(function(el){
+      if (el.textContent.indexOf("Free") === -1){
+        el.textContent = isAnnual ? "Billed annually, cancel anytime" : "Billed monthly, cancel anytime";
+      }
+    });
+  });
+
+  /* ---------- FAQ ACCORDION ---------- */
+  document.querySelectorAll(".faq-item").forEach(function(item){
+    var question = item.querySelector(".faq-question");
+    var answer = item.querySelector(".faq-answer");
+    if (item.classList.contains("open")){
+      answer.style.maxHeight = answer.scrollHeight + "px";
+    }
+    question.addEventListener("click", function(){
+      var isOpen = item.classList.contains("open");
+      document.querySelectorAll(".faq-item.open").forEach(function(openItem){
+        openItem.classList.remove("open");
+        openItem.querySelector(".faq-answer").style.maxHeight = null;
+      });
+      if (!isOpen){
+        item.classList.add("open");
+        answer.style.maxHeight = answer.scrollHeight + "px";
+      }
+    });
+  });
+
+  /* ---------- MAGNETIC BUTTONS ---------- */
+  document.querySelectorAll(".magnetic").forEach(function(btn){
+    btn.addEventListener("mousemove", function(e){
+      var rect = btn.getBoundingClientRect();
+      var x = e.clientX - rect.left - rect.width / 2;
+      var y = e.clientY - rect.top - rect.height / 2;
+      btn.style.transform = "translate(" + (x * 0.18) + "px," + (y * 0.35) + "px)";
+    });
+    btn.addEventListener("mouseleave", function(){
+      btn.style.transform = "";
+    });
+  });
+
+  /* ---------- RIPPLE EFFECT ON BUTTONS ---------- */
+  document.querySelectorAll(".btn").forEach(function(btn){
+    btn.style.position = btn.style.position || "relative";
+    btn.addEventListener("click", function(e){
+      var rect = btn.getBoundingClientRect();
+      var ripple = document.createElement("span");
+      var size = Math.max(rect.width, rect.height);
+      ripple.className = "ripple-el";
+      ripple.style.width = ripple.style.height = size + "px";
+      ripple.style.left = (e.clientX - rect.left - size / 2) + "px";
+      ripple.style.top = (e.clientY - rect.top - size / 2) + "px";
+      btn.appendChild(ripple);
+      setTimeout(function(){ ripple.remove(); }, 700);
+    });
+  });
+
+  /* ---------- NEWSLETTER FORM ---------- */
+  var newsletterForm = document.getElementById("newsletterForm");
+  if (newsletterForm){
+    newsletterForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      var btn = newsletterForm.querySelector("button");
+      var original = btn.textContent;
+      btn.innerHTML = '<i class="fa-solid fa-check"></i>';
+      newsletterForm.querySelector("input").value = "";
+      setTimeout(function(){ btn.textContent = original; }, 2200);
+    });
+  }
+
+  /* ---------- TEMPLATE PREVIEW BUTTON (demo) ---------- */
+  document.querySelectorAll(".template-preview-btn").forEach(function(btn){
+    btn.addEventListener("click", function(e){
+      e.stopPropagation();
+    });
+  });
+
+})();
+</script>
+
+</body>
+</html>
